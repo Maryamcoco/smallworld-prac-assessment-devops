@@ -117,7 +117,7 @@ print('TOPE_TOKEN=' + Token.objects.get_or_create(user=to)[0].key)
 Submit a task as mary (returns 202 Accepted and a task_id):
 
 ```bash
-curl -i -X POST [http://127.0.0.1:8000/api/process/](http://127.0.0.1:8000/api/process/) \
+curl -i -X POST http://127.0.0.1:8000/api/process/ \
   -H "Authorization: Token <MARY_TOKEN>" \
   -H "Content-Type: application/json" \
   -d '{"email":"synthetic@example.com","message":"Hello queue"}'
@@ -128,14 +128,14 @@ Check task status as mary (returns 200 OK with "status": "COMPLETED" after the w
 ```bash
 sleep 2
 curl -s -H "Authorization: Token <MARY_TOKEN>" \
-  "[http://127.0.0.1:8000/api/status/](http://127.0.0.1:8000/api/status/)<TASK_ID>/"
+  "http://127.0.0.1:8000/api/status/<TASK_ID>/"
 ```
 
 Verify ownership isolation as tope (returns 403 Forbidden):
 
 ```bash
 curl -i -s -H "Authorization: Token <TOPE_TOKEN>" \
-  "[http://127.0.0.1:8000/api/status/](http://127.0.0.1:8000/api/status/)<TASK_ID>/" | head -n 5
+  "http://127.0.0.1:8000/api/status/)<TASK_ID>/" | head -n 5
 ```
 
 > **Note**: If curl blocks or does not return any data because of IPv6 then replace ‘localhost:8000’ with ‘127.0.0.1:8000’ when using Git Bash on Windows.
@@ -159,7 +159,7 @@ I have created a 3-layered AWS networking and security ‘baseline’ using Terr
 
 ### Validate Terraform Locally
 
-Run validation after providers are initialized. On a fresh clone, run `terraform -chdir=infra/terraform init -backend=false` first):
+Run validation after providers are initialized. On a fresh clone, run `terraform -chdir=infra/terraform init -backend=false` first:
 
 ```bash
 terraform -chdir=infra/terraform validate
