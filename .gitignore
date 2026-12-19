@@ -9,3 +9,4 @@ venv/
 *.tfstate.*
 .terraform/
 .DS_Store
+**/.terraform/
